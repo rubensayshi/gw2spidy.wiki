@@ -1,6 +1,9 @@
 API v0.9
 ========
 
+THIS IS A DRAFT, IT IS NOT IMPLEMENTED YET!!
+============================================
+
 
 <a id="errors"></a>Errors
 -------------------------
