@@ -1,34 +1,69 @@
 API v0.9
 ========
 
-Version
+<a id="version"></a>Version
 -------
 To be able to maintain backwards compatibility all API methods contain a {version} parameter, 
 the following document describes how the API behaves when using *v0.9* as version.
 
 
-Formats
+<a id="formats"></a>Formats
 -------
 The API can be used to return data in the following formats:
 
 * json
 * csv
 
-All API methods contain a {format} parameter, use either of the above, undercase!
+All API methods contain a {format} parameter, use either of the above, *undercase*!
 
-API Methods
+**NOTE** I'm not a fan of CSV and I *hate* XML, 
+however I realise many people will want to use CSV for spreadsheets or other market related software so it's worth including in my API, XML will never happen though, don't bother asking :P
+
+The documentation (for now) will be focused on JSON, the CSV output will have the same data, except the first row will be the headers ofcourse!
+
+<a id="api-methods"></a>API Methods
 -----------
-
-* [Item List](#item-list)
+* [Type List](#type-list)
+* [Discipline List](#discipline-list)
+* [Rarity List](#rarity-list)
 * [Item Listings](#item-listings)
 * [Item Data](#item-data)
 * [Item Price](#item-price)
+* [Recipe Price](#recipe-price)
 * [Gem Price](#gem-price)
 
 <a id="item-list"></a>Item List
 -------------------------------
-* results are cached server side for up to 24 hours
+### Arguments
+```
+/api/{version}/{format}/items/{type}/{page}
+* {version} - see the section about [Version](#version)
+* {format} - see the section about [Formats](#format)
+* {type} - either an ID of a top level type or use *all*
+* {page} - page offset
+```
+
+### Notes
+*results are cached server side for up to 24 hours*
+
+### Result
+```json
+{
+	"count"     : "10",
+	"page"      : "1",
+	"last_page" : "24",
+	"results"   : [
+		{ /* item #1 - same output as from the item data call */ },
+		{ /* item #2 */ },
+		{ /* item #3 */ },
+		{ /* etc ... */ }
+	]
+}
+```
+
+
+
 
 ```
-/api/{version}/{format}/items/{page}
+
 ```
