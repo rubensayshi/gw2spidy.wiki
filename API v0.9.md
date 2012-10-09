@@ -58,23 +58,23 @@ Subtypes start their IDs from 0, for every top level type, following ArenaNet's 
 ```json
 {
 "results" : [
-	{
-		"id"       : 1,
-		"name"     : "Armor",
-		"subtypes" : [
-			{
-				"id"       : 1,
-				"name"     : "Coat",
-			},
-			{
-				"id"       : 2,
-				"name"     : "Gloves",
-			}
-		]
-	},
-	{ /* type #2 */ },
-	{ /* type #3 */ },
-	{ /* etc ... */ }
+    {
+        "id"       : 1,
+        "name"     : "Armor",
+        "subtypes" : [
+            {
+                "id"       : 1,
+                "name"     : "Coat",
+            },
+            {
+                "id"       : 2,
+                "name"     : "Gloves",
+            }
+        ]
+    },
+    { /* type #2 */ },
+    { /* type #3 */ },
+    { /* etc ... */ }
 ]
 }
 ```
@@ -101,10 +101,10 @@ Results are cached server side for up to 24 hours
 "page"      : "1",
 "last_page" : "24",
 "results"   : [
-	{ /* item #1 - same output as from the item data call */ },
-	{ /* item #2 */ },
-	{ /* item #3 */ },
-	{ /* etc ... */ }
+    { /* item #1 - same output as from the item data call */ },
+    { /* item #2 */ },
+    { /* item #3 */ },
+    { /* etc ... */ }
 ]
 }
 ```
