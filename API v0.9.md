@@ -42,14 +42,11 @@ The documentation (for now) will be focused on JSON, the CSV output will have th
 * [Type List](#type-list)
 * [Discipline List](#discipline-list)
 * [Rarity List](#rarity-list)
-
 * [Type List](#item-list)
 * [Item Listings](#item-listings)
 * [Item Data](#item-data)
 * [Item Price](#item-price)
-
 * [Recipe Price](#recipe-price)
-
 * [Gem Price](#gem-price)
 
 
