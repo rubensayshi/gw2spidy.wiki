@@ -10,17 +10,38 @@ THIS IS A DRAFT, IT IS NOT IMPLEMENTED YET!!
 Atm I'm focusing on getting out as much functionality, error reporting is done by returning a 404 error.  
 Make sure you check those headers!!
 
+<a id="paging"></a>Paging
+-------------------------
+Where there are more then x amount of results (atm for the item list and the item listings this is 100) the results are paged.  
+Based on the current "page" in the reponse and the "last_page" you should be able to get all data ;-)  
+
+<a id="fair-user"></a>Fair Use Policy
+-------------------------------------
+When using the API please consider that this is a hobby project created by and for the community.  
+If you're going to spam the API with a constant stream of requests for whatever reason, just come talk to me so we can think of a better way to provide you with what you need ;)
+
+<a id="date-and-time"></a>Date and Time
+---------------------------------
+All datetime, date and time fields are in UTC and also contains the ' UTC' suffix, most languages should be able to flawlessly parse this, if not, strip it off ;)  
+If you find fields without the ' UTC' suffix or just think they are off, contact me, I might have missed one!
+
+<a id="prices"></a>Prices
+-------------------------
+All prices are stored and returned as integers, you should handle converting to a 11g 22s 33c format yourself.  
+Incase you didn't get it yet, 100 copper = 1 silver and 100 silver = 1 gold so 112233 is 11g 22s 33c ;)
+
+Item listings are crawled depending on their priority, some are crawled every 15 minutes, other less often, this influences the freshness of the price data ofcourse!
+
+<a id="result-or-results"></a>"result" or "results"
+---------------------------------------------------
+All JSON responses either contain a "result" or "results" key.  
+"result" will always directly be an object because the used API method can only return 1 possible result
+"results" will always be an array containing an x amount of objects, because it has the potential to return multiple results
 
 <a id="version"></a>Version
 ---------------------------
 To be able to maintain backwards compatibility all API methods contain a {version} parameter, 
 the following document describes how the API behaves when using **v0.9** as version.
-
-<a id="version"></a>Paging
---------------------------
-Where there are more then x amount of results (atm for the item list and the item listings this is 100) the results are paged.  
-Based on the current "page" in the reponse and the "last_page" you should be able to get all data ;-)  
-
 
 <a id="formats"></a>Formats
 -------
@@ -42,12 +63,14 @@ The documentation (for now) will be focused on JSON, the CSV output will have th
 * [Type List](#type-list)
 * [Discipline List](#discipline-list)
 * [Rarity List](#rarity-list)
-* [Type List](#item-list)
-* [Item Listings](#item-listings)
+* [Item List](#item-list)
 * [Item Data](#item-data)
-* [Item Price](#item-price)
+* [Item Listings](#item-listings)
+* [Item Search](#item-search)
+* [Recipe List](#recipe-list)
 * [Recipe Price](#recipe-price)
-* [Gem Price](#gem-price)
+* [Current Gem Price](#current-gem-price)
+* [Gem Price History](#gem-history)
 
 
 <a id="type-list"></a>Type List
@@ -89,8 +112,8 @@ Subtypes start their IDs from 0, for every top level type, following ArenaNet's 
 ```
 
 
-<a id="type-list"></a>Discipline List
--------------------------------------
+<a id="discipline-list"></a>Discipline List
+-------------------------------------------
 ### Arguments
 ```
 /api/{version}/{format}/disciplines
@@ -117,8 +140,8 @@ Results are cached server side for up to 24 hours
 ```
 
 
-<a id="type-list"></a>Rarity List
----------------------------------
+<a id="rarity-list"></a>Rarity List
+-----------------------------------
 ### Arguments
 ```
 /api/{version}/{format}/rarities
@@ -179,11 +202,45 @@ Results are cached server side for up to 24 hours
 ```
 
 
-<a id="item-list"></a>Item Listings
------------------------------------
+<a id="item-data"></a>Item Data
+-------------------------------
 ### Arguments
 ```
-/api/{version}/{format}/listings/{{dataId}/{sell-or-buy}/{page}
+/api/{version}/{format}/item/{dataId}
+* {version}     - see the section about Version
+* {format}      - see the section about Formats
+* {dataId}      - the ID of the item you want to retrieve data for
+```
+
+### Notes
+Results are cached server side for up to 15 minutes  
+
+### Response
+```json
+{
+"result" : {
+    "date_id"              : 23654,
+    "name"                 : "Fake Item",
+    "rarity"               : 3,
+    "restriction_level"    : 72,
+    "img"                  : "http://www.url-to-offical-gw2-site.com/img.png",
+    "type_id"              : 1,
+    "sub_type_id"          : 2,
+    "price_last_changed"   : "YYYY-MM-DD HH:II:SS UTC",
+    "max_offer_unit_price" : 6523,
+    "min_sale_unit_price"  : 9345,
+    "offer_availability"   : 1235232,
+    "sale_availability"    : 2836        
+}
+}
+```
+
+
+<a id="item-listings"></a>Item Listings
+---------------------------------------
+### Arguments
+```
+/api/{version}/{format}/listings/{dataId}/{sell-or-buy}/{page}
 * {version}     - see the section about Version
 * {format}      - see the section about Formats
 * {dataId}      - the ID of the item you want to retrieve listings for
@@ -193,10 +250,6 @@ Results are cached server side for up to 24 hours
 
 ### Notes
 Results are cached server side for up to 15 minutes  
-Item listings are crawled depending on their priority, some are crawled every 15 minutes, other less often, this influences the freshness of this data ofcourse!  
-
-the date/time is in UTC and also contains the ' UTC' suffix, most languages should be able to flawlessly parse this, if not, strip it off ;)
-
 
 ### Response
 ```json
@@ -214,6 +267,153 @@ the date/time is in UTC and also contains the ' UTC' suffix, most languages shou
     },
     { /* listing #2 */ },
     { /* listing #3 */ },
+    { /* etc ... */ }
+]
+}
+```
+
+
+<a id="item-search"></a>Item Search
+-----------------------------------
+### Arguments
+```
+/api/{version}/{format}/item-search/{name}
+* {version}     - see the section about Version
+* {format}      - see the section about Formats
+* {name}        - the name of the item you're looking for
+```
+
+### Notes
+Results are cached server side for up to 1 hour  
+**I strongly ask and encourage you,** please use the [Item Data](#item-data) API method if at all possible!  
+This API method is really ment for adhoc usage, not for bigger automated usage!  
+If there are more then 10 posible results, you only get 10!
+
+### Response
+```json
+{
+"count"       : 10,
+"results"     : [
+    { /* item #1 - same output as from the item data call */ },
+    { /* item #2 */ },
+    { /* etc ... */ }
+]
+}
+```
+
+
+<a id="recipe-list"></a>Recipe List
+-----------------------------------
+### Arguments
+```
+/api/{version}/{format}/recipes/{type}/{page}
+* {version} - see the section about Version
+* {format}  - see the section about Formats
+* {type}    - either an ID of a discipline or use *all*
+* {page}    - page offset
+```
+
+### Notes
+Results are cached server side for up to 24 hours
+
+### Response
+```json
+{
+"count"     : 100,
+"page"      : 1,
+"last_page" : 24,
+"results"   : [
+    { /* recipe #1 - same output as from the recipe data call */ },
+    { /* recipe #2 */ },
+    { /* recipe #3 */ },
+    { /* etc ... */ }
+]
+}
+```
+
+
+<a id="recipe-data"></a>Recipe Data
+-----------------------------------
+### Arguments
+```
+/api/{version}/{format}/recipe/{dataId}
+* {version}     - see the section about Version
+* {format}      - see the section about Formats
+* {dataId}      - the ID of the recipe you want to retrieve data for
+```
+
+### Notes
+Results are cached server side for up to 15 minutes  
+
+### Response
+```json
+{
+"result" : {
+    "date_id"              : 3473,
+    "name"                 : "Fake Recipe",
+    "result_count"         : 3,
+	"result_item_data_id"  : 23654,
+    "discipline_id"        : 1,
+    "result_item_max_offer_unit_price" : 6523,
+    "result_item_min_sale_unit_price"  : 9345,
+    "crafting_cost"		   : 7532,
+}
+}
+```
+
+
+<a id="current-gem-price"></a>Current Gem Price
+-----------------------------------------------
+### Arguments
+```
+/api/{version}/{format}/gem-price
+* {version}     - see the section about Version
+* {format}      - see the section about Formats
+```
+
+### Notes
+Results are cached server side for up to 15 minutes  
+Prices are for 100 gold -> x amount of gems  
+and for 100 gems -> x amount of coin
+
+### Response
+```json
+{
+"result" : {
+    "gem_to_gold" : 3656,
+    "gold_to_gem" : 23
+]
+}
+```
+
+
+<a id="gem-history"></a>Gem Price History
+-----------------------------------------
+### Arguments
+```
+/api/{version}/{format}/gem-history/{page}
+* {version}     - see the section about Version
+* {format}      - see the section about Formats
+* {page}        - page offset
+```
+
+### Notes
+Results are cached server side for up to 15 minutes  
+
+### Response
+```json
+{
+"count"       : 100,
+"page"        : 1,
+"last_page"   : 33,
+"results"     : [
+    { 
+    	"datetime"	  : "YYYY-MM-DD HH:II:SS UTC",
+	    "gem_to_gold" : 3656,
+	    "gold_to_gem" : 23
+    },
+    { /* gem price #2 */ },
+    { /* gem price #3 */ },
     { /* etc ... */ }
 ]
 }
