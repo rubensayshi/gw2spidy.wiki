@@ -1,8 +1,8 @@
 API v0.9
 ========
 
-NOT YET AVAILABLE ON LIVE, BUT TESTABLE ON BETA.GW2SPIDY.COM
-============================================================
+NOT YET PERMANENT, BUT YOU CAN TEST IT ALREADY ON THE LIVE SITE
+===============================================================
 
 <a id="errors"></a>Errors
 -------------------------
