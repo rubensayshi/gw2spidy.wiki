@@ -4,7 +4,6 @@ API v0.9
 THIS IS A DRAFT, IT IS NOT IMPLEMENTED YET!!
 ============================================
 
-
 <a id="errors"></a>Errors
 -------------------------
 Atm I'm focusing on getting out as much functionality, error reporting is done by returning a 404 error.  
@@ -389,6 +388,8 @@ and for 100 gems -> x amount of coin
 
 <a id="gem-history"></a>Gem Price History
 -----------------------------------------
+### NOT IMPLEMENTED YET
+
 ### Arguments
 ```
 /api/{version}/{format}/gem-history/{page}
@@ -418,3 +419,4 @@ Results are cached server side for up to 15 minutes
 ]
 }
 ```
+
