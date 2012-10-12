@@ -3,6 +3,7 @@ API v0.9
 
 THIS IS A DRAFT, IT IS NOT IMPLEMENTED YET!!
 ============================================
+It's now available on beta.gw2spidy.com
 
 <a id="errors"></a>Errors
 -------------------------
