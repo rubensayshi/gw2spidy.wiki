@@ -1,7 +1,8 @@
 API v0.9
 ========
 
-NOT YET PERMANENT, BUT YOU CAN TEST IT ALREADY ON THE LIVE SITE
+THIS DRAFT AND THE IMPLEMENTATION ARE NOT YET PERMANENT, 
+BUT YOU CAN TEST IT ALREADY ON THE LIVE SITE
 ===============================================================
 
 <a id="errors"></a>Errors
