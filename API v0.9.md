@@ -1,9 +1,8 @@
 API v0.9
 ========
 
-THIS IS A DRAFT, IT IS NOT IMPLEMENTED YET!!
-============================================
-It's now available on beta.gw2spidy.com
+NOT YET AVAILABLE ON LIVE, BUT TESTABLE ON BETA.GW2SPIDY.COM
+============================================================
 
 <a id="errors"></a>Errors
 -------------------------
