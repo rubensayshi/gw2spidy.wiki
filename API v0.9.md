@@ -3,6 +3,10 @@ API v0.9
 
 #THIS DRAFT AND THE IMPLEMENTATION ARE NOT YET PERMANENT,  BUT YOU CAN TEST IT ALREADY ON THE LIVE SITE
 
+<a id="mailing-list"></a>Mailing List
+-------------------------------------
+Please join the [Google Groups Mailing List](https://groups.google.com/forum/#!forum/gw2spidy) for gw2spidy so that I can keep you up-to-date of any changes / new versions of the API!
+
 <a id="errors"></a>Errors
 -------------------------
 Atm I'm focusing on getting out as much functionality, error reporting is done by returning a 404 error.  
@@ -253,7 +257,7 @@ Results are cached server side for up to 15 minutes
 ```json
 {
 "sell-or-buy" : "sell",
-"count"       : 100,
+"count"       : 250,
 "page"        : 1,
 "last_page"   : 3,
 "results"     : [
