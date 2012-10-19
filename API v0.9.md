@@ -1,8 +1,6 @@
 API v0.9
 ========
 
-#THIS DRAFT AND THE IMPLEMENTATION ARE NOT YET PERMANENT,  BUT YOU CAN TEST IT ALREADY ON THE LIVE SITE
-
 <a id="mailing-list"></a>Mailing List
 -------------------------------------
 Please join the [Google Groups Mailing List](https://groups.google.com/forum/#!forum/gw2spidy) for gw2spidy so that I can keep you up-to-date of any changes / new versions of the API!
