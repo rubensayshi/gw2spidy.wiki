@@ -1,9 +1,9 @@
 API v0.9
 ========
 
-THIS IS A DRAFT, IT IS NOT IMPLEMENTED YET!!
-============================================
-
+<a id="mailing-list"></a>Mailing List
+-------------------------------------
+Please join the [Google Groups Mailing List](https://groups.google.com/forum/#!forum/gw2spidy) for gw2spidy so that I can keep you up-to-date of any changes / new versions of the API!
 
 <a id="errors"></a>Errors
 -------------------------
@@ -260,7 +260,7 @@ Data is ordered descending by date/time
 ```json
 {
 "sell-or-buy" : "sell",
-"count"       : 100,
+"count"       : 250,
 "page"        : 1,
 "last_page"   : 3,
 "results"     : [
@@ -394,6 +394,8 @@ and for 100 gems -> x amount of coin
 
 <a id="gem-history"></a>Gem Price History
 -----------------------------------------
+### NOT IMPLEMENTED YET
+
 ### Arguments
 ```
 /api/{version}/{format}/gem-history/{page}
@@ -424,3 +426,4 @@ Data is ordered descending by date/time
 ]
 }
 ```
+
