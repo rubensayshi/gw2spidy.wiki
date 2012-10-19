@@ -30,7 +30,7 @@ If you find fields without the ' UTC' suffix or just think they are off, contact
 All prices are stored and returned as integers, you should handle converting to a 11g 22s 33c format yourself.  
 Incase you didn't get it yet, 100 copper = 1 silver and 100 silver = 1 gold so 112233 is 11g 22s 33c ;)
 
-Item listings are crawled depending on their priority, some are crawled every 15 minutes, other less often, this influences the freshness of the price data ofcourse!
+Item listings are crawled depending on their priority, some are crawled every 15 minutes, other less often, this influences the freshness of the price data of course!
 
 <a id="result-or-results"></a>"result" or "results"
 ---------------------------------------------------
@@ -55,7 +55,7 @@ All API methods contain a {format} parameter, use either of the above, *undercas
 **NOTE** I'm not a fan of CSV and I *hate* XML, 
 however I realise many people will want to use CSV for spreadsheets or other market related software so it's worth including in my API, XML will never happen though, don't bother asking :P
 
-The documentation (for now) will be focused on JSON, the CSV output will have the same data, except the first row will be the headers ofcourse!
+The documentation (for now) will be focused on JSON, the CSV output will have the same data, except the first row will be the headers of course!
 
 
 <a id="api-methods"></a>API Methods
@@ -91,17 +91,19 @@ Subtypes start their IDs from 0, for every top level type, following ArenaNet's 
 {
 "results" : [
     {
-        "id"       : 1,
+        "id"       : 0,
         "name"     : "Armor",
         "subtypes" : [
             {
-                "id"       : 1,
+                "id"       : 0,
                 "name"     : "Coat",
             },
             {
-                "id"       : 2,
+                "id"       : 1,
                 "name"     : "Gloves",
             }
+    		{ /* subtype #3 */ },
+ 			{ /* etc ... */ }
         ]
     },
     { /* type #2 */ },
@@ -250,6 +252,7 @@ Results are cached server side for up to 15 minutes
 
 ### Notes
 Results are cached server side for up to 15 minutes  
+Data is ordered descending by date/time
 
 ### Response
 ```json
@@ -382,7 +385,7 @@ and for 100 gems -> x amount of coin
 "result" : {
     "gem_to_gold" : 3656,
     "gold_to_gem" : 23
-]
+}
 }
 ```
 
@@ -399,6 +402,7 @@ and for 100 gems -> x amount of coin
 
 ### Notes
 Results are cached server side for up to 15 minutes  
+Data is ordered descending by date/time
 
 ### Response
 ```json
