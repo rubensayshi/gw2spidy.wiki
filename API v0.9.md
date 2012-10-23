@@ -235,7 +235,7 @@ Results are cached server side for up to 15 minutes
 ```json
 {
 "result" : {
-    "date_id"              : 23654,
+    "data_id"              : 23654,
     "name"                 : "Fake Item",
     "rarity"               : 3,
     "restriction_level"    : 72,
