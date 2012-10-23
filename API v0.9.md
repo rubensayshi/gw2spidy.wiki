@@ -195,7 +195,7 @@ Results are cached server side for up to 24 hours
 ?sort_trending=  - either 'sale' or 'offer' to sort descending on the price change in the last hour
                     this also limits results to having > 200 sale and offer availability to keep it relevant
 ?filter_ids=     - a comma seperated list of Item (Data)IDs to filter the result by
-                    MAXIMUM amount of IDs as what fits on 1 page! which is 100 curently!
+                    MAXIMUM amount of IDs as what fits on 1 page! which is 100 currently!
                     Unless you want to filter it by type, use *all* for type!  
 ```
 
@@ -296,22 +296,23 @@ Data is ordered descending by date/time
 -----------------------------------
 ### Arguments
 ```
-/api/{version}/{format}/item-search/{name}
+/api/{version}/{format}/item-search/{name}/{page}
 * {version}     - see the section about Version
 * {format}      - see the section about Formats
 * {name}        - the name of the item you're looking for
 ```
 
 ### Notes
-Results are cached server side for up to 1 hour  
+Results are cached server side for up to 30 minutes  
 **I strongly ask and encourage you,** please use the [Item Data](#item-data) API method if at all possible!  
 This API method is really ment for adhoc usage, not for bigger automated usage!  
-If there are more then 10 posible results, you only get 10!
 
 ### Response
 ```json
 {
-"count"       : 10,
+"count"     : 50,
+"page"      : 1,
+"last_page" : 3,
 "results"     : [
     { /* item #1 - same output as from the item data call */ },
     { /* item #2 */ },
