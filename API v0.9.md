@@ -40,8 +40,13 @@ All JSON responses either contain a "result" or "results" key.
 
 <a id="version"></a>Version
 ---------------------------
-To be able to maintain backwards compatibility all API methods contain a {version} parameter, 
+To be able to maintain backwards compatibility all API methods contain a {version} argument, 
 the following document describes how the API behaves when using **v0.9** as version.
+
+<a id="arg-vs-param"></a>Arguments vs Parameters
+------------------------------------------------
+When I talk about *arguments* I mean whatever is /<in>/<the>/<url>.  
+When I talk about *parameters* I mean everything that ?is=added&to=the&query=string. 
 
 <a id="formats"></a>Formats
 -------
@@ -50,7 +55,7 @@ The API can be used to return data in the following formats:
 - **json**
 - **csv**
 
-All API methods contain a {format} parameter, use either of the above, *undercase*!
+All API methods contain a {format} argument, use either of the above, *undercase*!
 
 **NOTE** I'm not a fan of CSV and I *hate* XML, 
 however I realise many people will want to use CSV for spreadsheets or other market related software so it's worth including in my API, XML will never happen though, don't bother asking :P
@@ -182,6 +187,14 @@ Results are cached server side for up to 24 hours
 * {type}    - either an ID of a top level type or use *all*
 * {page}    - page offset
 ```
+
+### Parameters
+```
+?sort_trending=  - either 'sale' or 'offer' to sort descending on the price change in the last hour
+                    this also limits results to having > 200 sale and offer availability to keep it relevant
+?filter_ids=     - a comma seperated list of Item (Data)IDs to filter the result by
+                    MAXIMUM amount of IDs as what fits on 1 page! which is 100 curently!
+                    Unless you want to filter it by type, use *all* for type!  
 
 ### Notes
 Results are cached server side for up to 24 hours
