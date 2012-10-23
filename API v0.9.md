@@ -62,6 +62,9 @@ however I realise many people will want to use CSV for spreadsheets or other mar
 
 The documentation (for now) will be focused on JSON, the CSV output will have the same data, except the first row will be the headers of course!
 
+<a id="jsonp"></a>JSONP
+-----------------------
+When using **json** as format you can specify a *?jsonp=callback* parameter with your chosen callback.
 
 <a id="api-methods"></a>API Methods
 -----------
