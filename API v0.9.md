@@ -45,7 +45,7 @@ the following document describes how the API behaves when using **v0.9** as vers
 
 <a id="arg-vs-param"></a>Arguments vs Parameters
 ------------------------------------------------
-When I talk about *arguments* I mean whatever is /<in>/<the>/<url>.  
+When I talk about *arguments* I mean whatever is /&lt;in&gt;/&lt;the&gt;/&lt;url&gt;.  
 When I talk about *parameters* I mean everything that ?is=added&to=the&query=string. 
 
 <a id="formats"></a>Formats
