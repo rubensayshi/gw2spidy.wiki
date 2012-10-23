@@ -197,7 +197,7 @@ Results are cached server side for up to 24 hours
 ?filter_ids=     - a comma seperated list of Item (Data)IDs to filter the result by
                     MAXIMUM amount of IDs as what fits on 1 page! which is 100 curently!
                     Unless you want to filter it by type, use *all* for type!  
-````
+```
 
 ### Notes
 Results are cached server side for up to 24 hours
