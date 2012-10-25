@@ -62,6 +62,9 @@ however I realise many people will want to use CSV for spreadsheets or other mar
 
 The documentation (for now) will be focused on JSON, the CSV output will have the same data, except the first row will be the headers of course!
 
+<a id="jsonp"></a>JSONP
+-----------------------
+When using **json** as format you can specify a *?jsonp=callback* parameter with your chosen callback.
 
 <a id="api-methods"></a>API Methods
 -----------
@@ -107,8 +110,8 @@ Subtypes start their IDs from 0, for every top level type, following ArenaNet's 
                 "id"       : 1,
                 "name"     : "Gloves",
             }
-    		{ /* subtype #3 */ },
- 			{ /* etc ... */ }
+            { /* subtype #3 */ },
+            { /* etc ... */ }
         ]
     },
     { /* type #2 */ },
@@ -235,7 +238,7 @@ Results are cached server side for up to 15 minutes
 ```json
 {
 "result" : {
-    "date_id"              : 23654,
+    "data_id"              : 23654,
     "name"                 : "Fake Item",
     "rarity"               : 3,
     "restriction_level"    : 72,
@@ -369,14 +372,14 @@ Results are cached server side for up to 15 minutes
 ```json
 {
 "result" : {
-    "date_id"              : 3473,
+    "data_id"              : 3473,
     "name"                 : "Fake Recipe",
     "result_count"         : 3,
-	"result_item_data_id"  : 23654,
+    "result_item_data_id"  : 23654,
     "discipline_id"        : 1,
     "result_item_max_offer_unit_price" : 6523,
     "result_item_min_sale_unit_price"  : 9345,
-    "crafting_cost"		   : 7532,
+    "crafting_cost"           : 7532,
 }
 }
 ```
@@ -431,9 +434,9 @@ Data is ordered descending by date/time
 "last_page"   : 33,
 "results"     : [
     { 
-    	"datetime"	  : "YYYY-MM-DD HH:II:SS UTC",
-	    "gem_to_gold" : 3656,
-	    "gold_to_gem" : 23
+        "datetime"    : "YYYY-MM-DD HH:II:SS UTC",
+        "gem_to_gold" : 3656,
+        "gold_to_gem" : 23
     },
     { /* gem price #2 */ },
     { /* gem price #3 */ },
