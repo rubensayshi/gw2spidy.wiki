@@ -232,7 +232,8 @@ Results are cached server side for up to 24 hours
 ```
 
 ### Notes
-Results are cached server side for up to 15 minutes  
+Results are cached server side for up to 3 minutes  
+**If you need high frequency of updates,** this is what you want to use (and what I want you to use!). 
 
 ### Response
 ```json
@@ -306,7 +307,7 @@ Data is ordered descending by date/time
 ```
 
 ### Notes
-Results are cached server side for up to 30 minutes  
+Results are cached server side for up to 15 minutes  
 **I strongly ask and encourage you,** please use the [Item Data](#item-data) API method if at all possible!  
 This API method is really ment for adhoc usage, not for bigger automated usage!  
 
