@@ -205,6 +205,8 @@ Results are cached server side for up to 24 hours
 ### Notes
 Results are cached server side for up to 15 minutes
 
+**URLs can only be ~ 2k characters long, when using ?filter_ids= with a lot of IDs it might not work and you should use POST with filter_ids= in the body!**
+
 ### Response
 ```json
 {
