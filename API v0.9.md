@@ -66,6 +66,10 @@ The documentation (for now) will be focused on JSON, the CSV output will have th
 -----------------------
 When using **json** as format you can specify a *?jsonp=callback* parameter with your chosen callback.
 
+<a id="example"></a>Examples & Guides
+-------------------------------------
+Marthisdil made a short and awesome [PDF guide](https://dl.dropbox.com/u/79348276/GW2spidy%20Excel%20Data%20Processing.pdf) for loading API data into MS Excel.  
+
 <a id="api-methods"></a>API Methods
 -----------
 * [Type List](#type-list)
