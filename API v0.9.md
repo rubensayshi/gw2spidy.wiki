@@ -75,6 +75,7 @@ Marthisdil made a short and awesome [PDF guide](https://dl.dropbox.com/u/7934827
 * [Type List](#type-list)
 * [Discipline List](#discipline-list)
 * [Rarity List](#rarity-list)
+* [Full Item List](#full-item-list)
 * [Item List](#item-list)
 * [Item Data](#item-data)
 * [Item Listings](#item-listings)
@@ -186,6 +187,33 @@ Results are cached server side for up to 24 hours
 ```
 
 
+<a id="full-item-list"></a>Full Item List
+-------------------------------
+### Arguments
+```
+/api/{version}/{format}/all-items/{type}
+* {version} - see the section about Version
+* {format}  - see the section about Formats
+* {type}    - either an ID of a top level type or use *all*
+```
+
+### Notes
+Results are cached server side for up to 15 minutes
+
+### Response
+```json
+{
+"count"     : 100,
+"results"   : [
+    { /* item #1 - same output as from the item data call */ },
+    { /* item #2 */ },
+    { /* item #3 */ },
+    { /* etc ... */ }
+]
+}
+```
+
+
 <a id="item-list"></a>Item List
 -------------------------------
 ### Arguments
@@ -287,6 +315,7 @@ Data is ordered descending by date/time
 "count"       : 250,
 "page"        : 1,
 "last_page"   : 3,
+"total        : 3,
 "results"     : [
     {
         "listing_datetime" : "YYYY-MM-DD HH:II:SS UTC",
@@ -387,6 +416,7 @@ Results are cached server side for up to 15 minutes
     "result_item_max_offer_unit_price" : 6523,
     "result_item_min_sale_unit_price"  : 9345,
     "crafting_cost"           : 7532,
+    "rating"                  : 360,
 }
 }
 ```
