@@ -64,7 +64,8 @@ The documentation (for now) will be focused on JSON, the CSV output will have th
 
 <a id="jsonp"></a>JSONP
 -----------------------
-When using **json** as format you can specify a *?jsonp=callback* parameter with your chosen callback.
+When using **json** as format you can specify a *?jsonp=callback* parameter with your chosen callback.  
+Or *?callback=callback* will do the same (jQuery will automatically recognise it's jsonp when you do this). 
 
 <a id="example"></a>Examples & Guides
 -------------------------------------
@@ -238,6 +239,9 @@ Results are cached server side for up to 15 minutes
 Results are cached server side for up to 15 minutes
 
 **URLs can only be ~ 2k characters long, when using ?filter_ids= with a lot of IDs it might not work and you should use POST with filter_ids= in the body!**
+
+**Please use [Full Item List](#full-item-list) for anything but *?filter_ids=* or *?sort_trending*.  
+This method will most likely be deprecated in later API versions because the pagination is suboptimal for me and you ;)**
 
 ### Response
 ```json
