@@ -70,6 +70,7 @@ Or *?callback=callback* will do the same (jQuery will automatically recognise it
 <a id="example"></a>Examples & Guides
 -------------------------------------
 Marthisdil made a short and awesome [PDF guide](https://dl.dropbox.com/u/79348276/GW2spidy%20Excel%20Data%20Processing.pdf) for loading API data into MS Excel.  
+and Valaadus also made a very nice [PDF guide](https://dl.dropbox.com/u/79348276/GW2Spidy%20API%20Google%20Drive.pdf) for loading API data into Google Docs.  
 
 <a id="api-methods"></a>API Methods
 -----------
