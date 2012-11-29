@@ -181,8 +181,8 @@ Results are cached server side for up to 24 hours
         "id"       : 1,
         "name"     : "Fine",
     },
-    { /* discipline #3 */ },
-    { /* discipline #4 */ },
+    { /* rarity #3 */ },
+    { /* rarity #4 */ },
     { /* etc ... */ }
 ]
 }
