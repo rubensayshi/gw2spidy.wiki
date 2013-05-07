@@ -202,7 +202,7 @@ Results are cached server side for up to 24 hours
 ```
 
 ### Notes
-Results are cached server side for up to 15 minutes
+Results are cached server side for up to 3 minutes
 
 ### Response
 ```json
