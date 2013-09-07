@@ -308,7 +308,7 @@ Results are cached server side for up to 3 minutes
 * {version}     - see the section about Version
 * {format}      - see the section about Formats
 * {dataId}      - the ID of the item you want to retrieve listings for
-* {sell-or-buy} - weither you want the sell or the buy listings, use singular and lowercase: sell or buy
+* {sell-or-buy} - whether you want the sell or the buy listings, use singular and lowercase: sell or buy
 * {page}        - page offset
 ```
 
@@ -489,4 +489,3 @@ Data is ordered descending by date/time
 ]
 }
 ```
-
