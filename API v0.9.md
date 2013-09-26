@@ -292,7 +292,6 @@ Results are cached server side for up to 3 minutes
     "min_sale_unit_price"  : 9345,
     "offer_availability"   : 1235232,
     "sale_availability"    : 203203,
-    "gw2db_external_id"    : 2836,        # the ID they use in their URLs (for tooltips etc)
     "sale_price_change_last_hour"  : 40,  # this is the percentage the item price changed since the last hour
     "offer_price_change_last_hour" : 70   # same --^  I know it ain't pretty but have to do with this for now ;)
 }
