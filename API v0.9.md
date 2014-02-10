@@ -322,7 +322,7 @@ Data is ordered descending by date/time
 "count"       : 250,
 "page"        : 1,
 "last_page"   : 3,
-"total        : 3,
+"total"        : 3,
 "results"     : [
     {
         "listing_datetime" : "YYYY-MM-DD HH:II:SS UTC",
