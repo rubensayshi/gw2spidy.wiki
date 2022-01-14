@@ -85,7 +85,7 @@ I wrote a small example in PHP and you can find it in [this gist](https://gist.g
 * [Item Listings](#item-listings)
 * [Item Search](#item-search)
 * [Recipe List](#recipe-list)
-* [Recipe Price](#recipe-price)
+* [Recipe Data](#recipe-data)
 * [Current Gem Price](#current-gem-price)
 * [Gem Price History](#gem-history)
 
